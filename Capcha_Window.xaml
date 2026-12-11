@@ -1,0 +1,46 @@
+﻿<Window x:Class="Numberfour_kapcha.Capcha_Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Numberfour_kapcha"
+        mc:Ignorable="d"
+        Title="Capcha_Window" Height="450" Width="500" Background="#FFAFB8B7">
+
+    <StackPanel Margin="20">
+        <!-- Контейнер -->
+
+        <TextBlock Text="Расставьте картинки в правильном порядке (клик — сдвинуть в конец):"
+                   TextWrapping="Wrap" Margin="0,0,0,10" FontFamily="Bahnschrift SemiBold" Background="#FFCBDAD8"/>
+        <!-- Инструкция для пользователя -->
+
+        <UniformGrid Columns="2" Rows="2" x:Name="gridImages" Height="280">
+            <!-- Сетка 2×2 для 4 картинок; x:Name чтобы обращаться из кода -->
+
+            <Button x:Name="img1" Click="Image_Click" Tag="0" Margin="5">
+                <Image x:Name="pic1" Stretch="Uniform"/>
+            </Button>
+            <!-- Кнопка 1, Tag=0 — начальный индекс; картинка задаётся из кода -->
+
+            <Button x:Name="img2" Click="Image_Click" Tag="1" Margin="5">
+                <Image x:Name="pic2" Stretch="Uniform"/>
+            </Button>
+            <!-- Кнопка 2, Tag=1 -->
+
+            <Button x:Name="img3" Click="Image_Click" Tag="2" Margin="5">
+                <Image x:Name="pic3" Stretch="Uniform"/>
+            </Button>
+            <!-- Кнопка 3, Tag=2 -->
+
+            <Button x:Name="img4" Click="Image_Click" Tag="3" Margin="5">
+                <Image x:Name="pic4" Stretch="Uniform"/>
+            </Button>
+            <!-- Кнопка 4, Tag=3 -->
+        </UniformGrid>
+
+        <Button x:Name="btnCheck" Content="Проверить" Width="120" Height="30"
+                Margin="0,15,0,0" Click="btnCheck_Click" FontFamily="Bahnschrift SemiBold" Background="#FFCBDAD8"/>
+        <!-- Кнопка проверки порядка -->
+    </StackPanel>
+</Window>
+
